@@ -46,9 +46,11 @@ class Builder {
   axes(x, y, z, o = {}) { const [a, b, h, f, k] = [o.x0 ?? -6, o.x1 ?? 6.2, o.h ?? 4.6, o.z0 ?? -3, o.z1 ?? 3.2]; if (x) { this.arrow([a, 0, k - .1], [b, 0, k - .1], 'mute', .022); this.txt(x, [b, 0, k - .1], 'axis'); } if (y) { this.arrow([a, 0, f], [a, h, f], 'mute', .022); this.txt(y, [a, h, f], 'axis'); } if (z) { this.arrow([a, 0, f], [a, 0, k], 'mute', .022); this.txt(z, [a, 0, k], 'axis'); } }
   tick(s, p) { this.txt(s, p, 'tick'); }
   // 符號標籤；tex 可覆寫成運算式，v 是目前的數值
-  lab(k, p, v, tex, c) { if (!this.sym[k]) throw Error('沒有定義符號 ' + k); this.labels.push({k, p: V(...p), html: `<b>${tex2html(tex || this.sym[k][0])}</b>` + (v != null ? `<i>${v}</i>` : ''), c}); }
-  txt(s, p, cls = 'note') { this.labels.push({p: V(...p), html: rich(String(s)), cls}); }
-  dispose() { const s = new Set(); this.root.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) s.add(o.material); }); s.forEach(m => m.dispose()); }
+  lab(k, p, v, tex, c) { if (!this.sym[k]) throw Error('沒有定義符號 ' + k); this.labels.push({k, p: V(...p), html: `<b>${tex2html(tex || this.sym[k][0])}</b>` + (v != null ? `<i>${T(String(v))}</i>` : ''), c}); }
+  txt(s, p = [0, 0, 0], cls = 'note') { const l = {p: V(...p), html: rich(String(s)), cls, s}; this.labels.push(l); return l; }
+  // 動畫中改變標籤的文字、位置或顯示
+  put(l, s, p, show = true) { l.off = !show; if (p) l.p.set(...p); if (s != null && s !== l.s) { l.s = s; l.html = rich(String(s)); if (l.el) { l.el.innerHTML = l.html; l.w = l.el.offsetWidth; l.h = l.el.offsetHeight; } } }
+  dispose() { const s = new Set(); this.root.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) s.add(o.material); }); this.mats.forEach(m => s.add(m)); s.forEach(m => m.dispose()); }
 }
 const mix = (a, b, t) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), Math.min(1, Math.max(0, t))).getHexString();
 const heat = t => t < .5 ? mix(C.soft, C.sig, t * 2) : mix(C.sig, C.ref, t * 2 - 1);
@@ -59,8 +61,8 @@ const pc = x => x >= .1 ? (x * 100).toFixed(0) + '%' : x >= .001 ? (x * 100).toP
 const sci = x => { if (!(x > 0)) return '0'; if (x >= .01) return x.toPrecision(3); let e = Math.floor(Math.log10(x)), m = (x / 10 ** e).toFixed(1); if (m === '10.0') { m = '1.0'; e++; } return m + '×10' + String(e).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]); };
 // 文字：$...$ 是數學式，\S{key}{tex} 會變成可點的符號
 const texCache = {};
-const tex2html = (t, block) => texCache[t + !!block] ||= katex.renderToString(t.replace(/\\S\{(\w+)\}/g, '\\htmlData{s=$1}'), {displayMode: !!block, trust: true, strict: false, throwOnError: true, output: 'html'});
-const rich = s => s.replace(/\$([^$]+)\$/g, (_, t) => tex2html(t));
+const tex2html = (s, block) => { const t = T(s); return texCache[t + !!block] ||= katex.renderToString(t.replace(/\\S\{(\w+)\}/g, '\\htmlData{s=$1}'), {displayMode: !!block, trust: true, strict: false, throwOnError: true, output: 'html'}); };
+const rich = s => T(s).replace(/\$([^$]+)\$/g, (_, t) => tex2html(t));
 const STAGES = [], R = String.raw;
 const sl = (k, name, min, max, step, val, unit = '', fmt) => ({k, name, min, max, step, val, unit, fmt});
 const pick = (k, name, opts, val) => ({k, name, opts, val: val ?? opts[0][0]});

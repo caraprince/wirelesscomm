@@ -1,8 +1,10 @@
 # wirelesscomm
 
-無線通訊鏈路 3D 教材。先看整條鏈路的全景，再點選任一站，看原理、公式，以及標上公式符號的互動 3D 圖。
+無線通訊鏈路 3D 教材。先看整條鏈路的全景，再點選任一站，先看給初學者的動畫，再看原理、公式，以及標上公式符號的互動 3D 圖。中英文可以隨時切換。
 
-線上版（開啟 GitHub Pages 後生效）：https://caraprince.github.io/wirelesscomm/
+An interactive 3D lesson on the wireless link, in Chinese and English: https://caraprince.github.io/wirelesscomm/?lang=en
+
+線上版：https://caraprince.github.io/wirelesscomm/
 
 ## 內容
 
@@ -27,6 +29,9 @@ python src/build.py
 | 檔案 | 內容 |
 |---|---|
 | `src/js/stages-tx.js`、`stages-ch.js`、`stages-rx.js`、`stages-sys.js` | 各站的文字、公式、參數和 3D 圖 |
+| `src/js/anim.js` | 每一站開頭的動畫，字幕中英文寫在一起 |
+| `src/js/lang-en.js` | 其餘文字的英文對照 |
+| `src/js/lang.js` | 語言切換 |
 | `src/js/pano.js` | 全景和整條鏈串題 |
 | `src/js/math.js` | 計算 |
 | `src/js/g3d.js` | 3D 小工具和配色 |
@@ -34,7 +39,9 @@ python src/build.py
 | `src/style.css`、`src/template.html` | 版面 |
 | `src/blogger-embed.html` | 嵌進 Blogger 的程式碼 |
 
-網址後面可以直接指定某一站，例如 `#fading/out`。
+網址後面可以直接指定某一站，例如 `#fading/out`；加上 `?lang=en` 或 `?lang=zh` 可以指定語言。沒有指定時，瀏覽器的語言清單裡有中文就用中文，否則用英文；使用者切換過就記住選擇。
+
+改中文字句時，`src/js/lang-en.js` 裡對應的那一條也要一起改，否則英文版會顯示中文。
 
 ## 授權
 

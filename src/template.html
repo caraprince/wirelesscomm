@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>無線通訊鏈路 3D 教材</title>
-<meta name="description" content="從位元到電波再回到位元：可互動的 3D 無線通訊鏈路，點選每一站看原理、公式與對應的立體圖。">
+<meta name="description" content="從位元到電波再回到位元：可互動的 3D 無線通訊鏈路，點選每一站看動畫、原理、公式與對應的立體圖。中英文版。">
 <meta name="color-scheme" content="light dark">
 <style>
 /*{{katex.css}}*/
@@ -20,14 +20,15 @@
   <div id="stage">
     <svg id="leads" aria-hidden="true"></svg>
     <div id="labels"></div>
-    <div id="tools"><button id="home" hidden>回全景</button><button id="reset">重設視角</button></div>
+    <div id="sub" hidden></div>
+    <div id="tools"><button id="lang" lang="en">English</button><button id="home" hidden>回全景</button><button id="reset">重設視角</button></div>
     <p id="hint">拖曳旋轉，滾輪或雙指縮放</p>
     <div id="cap" hidden aria-live="polite"></div>
     <p id="nogl">這個瀏覽器無法顯示 3D 圖，右側文字和公式仍可使用。請開啟硬體加速或換個瀏覽器。</p>
   </div>
   <div id="panel"></div>
 </main>
-<noscript>這份教材需要開啟 JavaScript。</noscript>
+<noscript>這份教材需要開啟 JavaScript。 This page needs JavaScript.</noscript>
 <script type="text/plain" id="third">
 /*{{third-party}}*/
 </script>
