@@ -11,6 +11,7 @@
 | 發射端 | 編碼與交錯、調變、脈衝成形、OFDM、多重存取、天線陣列 |
 | 無線通道 | 鏈路預算、陰影衰落、小尺度衰落、Doppler、延遲擴散 |
 | 接收端 | 分集、等化與 Viterbi、偵測與錯誤率、容量 |
+| 系統與新技術 | 細胞規劃、MIMO 與大規模 MIMO、NOMA、毫米波、D2D |
 | 綜合 | 整條鏈串題：從發射功率算到錯誤率 |
 
 點公式裡的符號，3D 圖上對應的位置會亮起；反過來點圖上的標籤也可以。
@@ -25,7 +26,7 @@ python src/build.py
 
 | 檔案 | 內容 |
 |---|---|
-| `src/js/stages-tx.js`、`stages-ch.js`、`stages-rx.js` | 各站的文字、公式、參數和 3D 圖 |
+| `src/js/stages-tx.js`、`stages-ch.js`、`stages-rx.js`、`stages-sys.js` | 各站的文字、公式、參數和 3D 圖 |
 | `src/js/pano.js` | 全景和整條鏈串題 |
 | `src/js/math.js` | 計算 |
 | `src/js/g3d.js` | 3D 小工具和配色 |

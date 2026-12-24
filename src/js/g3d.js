@@ -1,8 +1,8 @@
 /* Copyright 2026 caraprince | SPDX-License-Identifier: Apache-2.0 */
 // 3D 小工具：每個場景用同一套形狀、顏色和標籤
 const PAL = {
-  light: {bg: '#eef0e9', floor: '#dfe3d8', grid: '#c3cabb', ink: '#1b2320', mute: '#8b958e', solid: '#fbfcf8', sig: '#0b7a75', err: '#d3322a', ref: '#d98e04', out: '#4b4fc4', soft: '#a9cfc9', road: '#b9c0b4'},
-  dark: {bg: '#101513', floor: '#1a211e', grid: '#34403a', ink: '#eef2ec', mute: '#7d8983', solid: '#39443f', sig: '#2fc0b4', err: '#ff6a5e', ref: '#f2b53a', out: '#9295ff', soft: '#2a5a55', road: '#2a322e'}
+  light: {bg: '#eef0e9', floor: '#dfe3d8', grid: '#c3cabb', ink: '#1b2320', mute: '#8b958e', solid: '#fbfcf8', sig: '#0b7a75', err: '#d3322a', ref: '#d98e04', out: '#4b4fc4', soft: '#a9cfc9', sys: '#a83a78', road: '#b9c0b4'},
+  dark: {bg: '#101513', floor: '#1a211e', grid: '#34403a', ink: '#eef2ec', mute: '#7d8983', solid: '#39443f', sig: '#2fc0b4', err: '#ff6a5e', ref: '#f2b53a', out: '#9295ff', soft: '#2a5a55', sys: '#f07fbb', road: '#2a322e'}
 };
 let C = PAL.light;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
