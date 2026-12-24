@@ -36,6 +36,7 @@ python src/build.py
 | `src/js/math.js` | 計算 |
 | `src/js/g3d.js` | 3D 小工具和配色 |
 | `src/js/app.js` | 操作介面 |
+| `src/js/stats.js` | Google Analytics，只在本站網址啟用；架自己的版本時請換成自己的 ID 和網址 |
 | `src/style.css`、`src/template.html` | 版面 |
 | `src/blogger-embed.html` | 嵌進 Blogger 的程式碼 |
 

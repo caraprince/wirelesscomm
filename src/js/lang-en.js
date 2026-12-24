@@ -1244,4 +1244,9 @@ Object.assign(EN, {
   // 只在極端參數出現
   "小於 #": "Below #",
   "超過 # dB": "Over # dB",
+  // 使用統計
+  "使用統計": "Usage statistics",
+  "本頁使用 Google Analytics 統計使用情況。": "This page uses Google Analytics to measure usage. ",
+  "Google 如何使用資料": "How Google uses data",
+  "本頁使用 Google Analytics，會在瀏覽器存放 cookie，統計使用人數、看了哪些章節和動畫步驟、打開哪些題目的答案，以及介面語言。不記錄姓名、email 或任何輸入內容，也不用於廣告。": "This page uses Google Analytics, which stores cookies in your browser, to count visitors and to record which stops and animation steps are viewed, which answers are opened, and the interface language. It does not record names, email addresses or anything you enter, and the data is not used for advertising. ",
 });

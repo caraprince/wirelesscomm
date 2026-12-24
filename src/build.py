@@ -10,7 +10,7 @@ from pathlib import Path
 
 SRC = Path(__file__).resolve().parent
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else SRC.parent / 'index.html'
-SCRIPTS = ['vendor/three.min.js', 'vendor/katex.min.js', 'js/math.js', 'js/lang.js', 'js/lang-en.js', 'js/g3d.js', 'js/stages-tx.js',
+SCRIPTS = ['vendor/three.min.js', 'vendor/katex.min.js', 'js/math.js', 'js/lang.js', 'js/lang-en.js', 'js/stats.js', 'js/g3d.js', 'js/stages-tx.js',
            'js/stages-ch.js', 'js/stages-rx.js', 'js/stages-sys.js', 'js/pano.js', 'js/anim.js', 'js/app.js']
 
 
