@@ -1,1 +1,44 @@
 # wirelesscomm
+
+無線通訊鏈路 3D 教材。先看整條鏈路的全景，再點選任一站，看原理、公式，以及標上公式符號的互動 3D 圖。
+
+線上版（開啟 GitHub Pages 後生效）：https://caraprince.github.io/wirelesscomm/
+
+## 內容
+
+| 區段 | 站 |
+|---|---|
+| 發射端 | 編碼與交錯、調變、脈衝成形、OFDM、多重存取、天線陣列 |
+| 無線通道 | 鏈路預算、陰影衰落、小尺度衰落、Doppler、延遲擴散 |
+| 接收端 | 分集、等化與 Viterbi、偵測與錯誤率、容量 |
+| 綜合 | 整條鏈串題：從發射功率算到錯誤率 |
+
+點公式裡的符號，3D 圖上對應的位置會亮起；反過來點圖上的標籤也可以。
+
+## 修改
+
+原始檔在 `src/`，不要直接改 `index.html`。改好後執行（只需要 Python）：
+
+```powershell
+python src/build.py
+```
+
+| 檔案 | 內容 |
+|---|---|
+| `src/js/stages-tx.js`、`stages-ch.js`、`stages-rx.js` | 各站的文字、公式、參數和 3D 圖 |
+| `src/js/pano.js` | 全景和整條鏈串題 |
+| `src/js/math.js` | 計算 |
+| `src/js/g3d.js` | 3D 小工具和配色 |
+| `src/js/app.js` | 操作介面 |
+| `src/style.css`、`src/template.html` | 版面 |
+| `src/blogger-embed.html` | 嵌進 Blogger 的程式碼 |
+
+網址後面可以直接指定某一站，例如 `#fading/out`。
+
+## 授權
+
+Copyright 2026 caraprince
+
+本專案的程式碼、文字和圖形採 [Apache License 2.0](LICENSE) 授權，著作權聲明見 [NOTICE](NOTICE)。
+
+內含的 three.js 和 KaTeX 採 MIT License，條款見 [THIRD-PARTY.md](THIRD-PARTY.md)。參考的課本不在本專案內，也不受這份授權涵蓋。
